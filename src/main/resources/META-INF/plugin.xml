@@ -1,0 +1,78 @@
+<idea-plugin>
+    <id>com.tryouraitools.mcp-token-cost-schema-linter</id>
+    <name>MCP Token Cost &amp; Schema Linter</name>
+    <version>1.0.0</version>
+    <vendor email="support@tryouraitools.com" url="https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=mcp_token_jb">Flying Hippo Tech</vendor>
+
+    <description><![CDATA[
+        <p><b>Stop MCP server tool definitions and bloated OpenAPI / agent schemas from silently burning 5,000-25,000 wasted tokens per turn in IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, and JetBrains Junie.</b></p>
+        <p><b>Company card friendly:</b> Instant PDF/VAT receipt via Creem for 60-second expense reimbursement.</p>
+
+        <h3>Free Local Zero-Upload Token &amp; Schema Linter ($0)</h3>
+        <ul>
+            <li><b>Exact Per-File Token &amp; USD Cost Estimator</b>: audits <code>.junie/mcp.json</code>, <code>mcp.json</code>, <code>.cursor/mcp.json</code>, <code>.vscode/mcp.json</code>, <code>claude_desktop_config.json</code>, <code>tools.json</code>, and OpenAPI schemas across Claude Sonnet, Claude Opus, GPT-4o, and Gemini 2.5 Pro.</li>
+            <li><b>Prompt Cache &amp; Schema Bloat Detection</b>: flags oversized tool descriptions (&gt;160 chars), non-deterministic key/tool ordering or dynamic timestamps (<code>new Date()</code>, <code>Date.now()</code>, <code>uuid</code>) that bust Anthropic/OpenAI prompt caching.</li>
+            <li><b>MCP Security Lint</b>: catches hardcoded plaintext secrets (<code>sk-</code>, <code>ghp_</code>, <code>xoxb-</code>, <code>AKIA</code>, <code>creem_</code>, <code>Bearer</code>), unpinned <code>npx -y</code> / <code>uvx</code> commands, and broad root filesystem mounts.</li>
+            <li><b>1-Click Local Schema Minification &amp; SARIF 2.1.0 Export</b>: compresses verbose MCP descriptions and removes <code>$comment</code> / <code>examples</code> to cut 30%-60% input token spend with zero cloud uploads.</li>
+        </ul>
+
+        <h3>Optional Pro &amp; Team FinOps Packs (Creem)</h3>
+        <ul>
+            <li><b>30-Day Starter Pass ($9 one-time for 30 days, no auto-renew)</b>: 1,000 live Hosted MCP checks.</li>
+            <li><b>Starter Pro ($19/mo)</b>: 1,000 live checks/mo for individual developers.</li>
+            <li><b>Hosted SecOps &amp; FinOps Pro ($49/mo)</b>: 15,000 live checks/mo across IDE and CI/CD.</li>
+            <li><b>Team Monthly ($149/mo)</b>: 75,000 live checks/mo for engineering teams.</li>
+        </ul>
+
+        <p><a href="https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx">Get $9 Starter Pass (30d)</a> |
+           <a href="https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1">Starter ($19/mo)</a> |
+           <a href="https://www.creem.io/product/prod_3jJIDneSqoc7ERfdSgDAFw">FinOps Pro ($49/mo)</a> |
+           <a href="https://www.creem.io/product/prod_4TKWHkF3ryFThf6vxej1kP">Team ($149/mo)</a></p>
+        <p><a href="https://tryouraitools.com/privacy">Privacy Policy</a></p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <ul>
+            <li>Initial JetBrains Marketplace release matching Open VSX v1.0.2 (<code>118+</code> downloads).</li>
+            <li>Adds zero-upload local token counter, 50-turn USD burn breakdown, non-deterministic prompt-cache breaker detection, local MCP schema minifier, SARIF 2.1.0 export, PasswordSafe key storage, and 60s Manager Expense Note.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="MCP Token Linter"
+                    anchor="right"
+                    factoryClass="com.tryouraitools.mcptoken.McpTokenToolWindowFactory"/>
+        <notificationGroup id="MCP Token Linter" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="com.tryouraitools.mcptoken.ToolsGroup"
+               text="MCP Token Cost &amp; Schema Linter"
+               description="Audit MCP configs and tool schemas for token bloat, prompt-cache breaks, and security risks"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="com.tryouraitools.mcptoken.ScanProject"
+                    class="com.tryouraitools.mcptoken.ScanProjectAction"
+                    text="Audit Project MCP &amp; OpenAPI Schemas (Free Local)"
+                    description="Zero-upload token cost, prompt-cache, and security audit"/>
+            <action id="com.tryouraitools.mcptoken.CompressActive"
+                    class="com.tryouraitools.mcptoken.CompressActiveSchemaAction"
+                    text="Preview Active JSON Schema Minification Savings"
+                    description="Locally strip verbose descriptions and comments to estimate 30%-60% token savings"/>
+            <action id="com.tryouraitools.mcptoken.ExportFinOps"
+                    class="com.tryouraitools.mcptoken.ExportFinOpsAction"
+                    text="Export FinOps Markdown &amp; SARIF 2.1.0 Report"
+                    description="Write .mcp-token-linter/finops-report.md and report.sarif.json"/>
+            <action id="com.tryouraitools.mcptoken.SaveKey"
+                    class="com.tryouraitools.mcptoken.SaveLicenseKeyAction"
+                    text="Store Pro License Key (PasswordSafe)"
+                    description="Save your Pro Bearer key or Creem Checkout ID securely in JetBrains PasswordSafe"/>
+            <action id="com.tryouraitools.mcptoken.CopyExpenseNote"
+                    class="com.tryouraitools.mcptoken.CopyExpenseNoteAction"
+                    text="Copy 60s Manager Expense Note (PDF/VAT Receipt)"
+                    description="Copy company-card reimbursement note with Creem PDF/VAT invoice links"/>
+        </group>
+    </actions>
+</idea-plugin>
