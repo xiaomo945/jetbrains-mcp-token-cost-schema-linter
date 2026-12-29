@@ -64,7 +64,9 @@ class McpTokenSchemaLinterTest {
         assertTrue(sarif.contains("\"version\": \"2.1.0\""));
         String md = McpTokenSchemaLinter.buildFinOpsMarkdown(res);
         assertTrue(md.contains("prod_34dKCEf27Tx4xWTisGufUx"));
-        assertTrue(md.contains("prod_3jJIDneSqoc7ERfdSgDAFw"));
+        assertTrue(md.contains("prod_1CENIyBiLdpYRZkObnGTce"));
+        assertFalse(md.contains("prod_3jJIDneSqoc7ERfdSgDAFw"));
+        assertFalse(md.contains("prod_4TKWHkF3ryFThf6vxej1kP"));
         assertFalse(md.toLowerCase().contains("useaitools" + ".me"));
     }
 }

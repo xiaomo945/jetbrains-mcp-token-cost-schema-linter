@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.tryouraitools.mcp-token-cost-schema-linter</id>
     <name>MCP Token Cost &amp; Schema Linter</name>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <vendor email="support@tryouraitools.com" url="https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=mcp_token_jb">Flying Hippo Tech</vendor>
 
     <description><![CDATA[
@@ -16,24 +16,22 @@
             <li><b>1-Click Local Schema Minification &amp; SARIF 2.1.0 Export</b>: compresses verbose MCP descriptions and removes <code>$comment</code> / <code>examples</code> to cut 30%-60% input token spend with zero cloud uploads.</li>
         </ul>
 
-        <h3>Optional Pro &amp; Team FinOps Packs (Creem)</h3>
+        <h3>Optional Hosted MCP Packs (2 Free Calls/Day per IP)</h3>
         <ul>
-            <li><b>30-Day Starter Pass ($9 one-time for 30 days, no auto-renew)</b>: 1,000 live Hosted MCP checks.</li>
-            <li><b>Starter Pro ($19/mo)</b>: 1,000 live checks/mo for individual developers.</li>
-            <li><b>Hosted SecOps &amp; FinOps Pro ($49/mo)</b>: 15,000 live checks/mo across IDE and CI/CD.</li>
-            <li><b>Team Monthly ($149/mo)</b>: 75,000 live checks/mo for engineering teams.</li>
+            <li><b>30-Day Solo Pass ($9 one-time for 30 days, zero auto-renew)</b>: 1,000 live Hosted MCP calls.</li>
+            <li><b>90-Day Team Pass ($49 one-time for 90 days, up to 5 devs, zero auto-renew)</b>: 15,000 live calls shared across 5 Track B Hosted MCP gateways.</li>
+            <li><b>Starter Pro ($19/mo, cancel anytime)</b>: 1,000 live calls/mo for individual developers.</li>
         </ul>
 
-        <p><a href="https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx">Get $9 Starter Pass (30d)</a> |
-           <a href="https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1">Starter ($19/mo)</a> |
-           <a href="https://www.creem.io/product/prod_3jJIDneSqoc7ERfdSgDAFw">FinOps Pro ($49/mo)</a> |
-           <a href="https://www.creem.io/product/prod_4TKWHkF3ryFThf6vxej1kP">Team ($149/mo)</a></p>
+        <p><a href="https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx">Get $9 Solo Pass (30d)</a> |
+           <a href="https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce">Get $49 Team Pass (90d)</a> |
+           <a href="https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1">Starter ($19/mo)</a></p>
         <p><a href="https://tryouraitools.com/privacy">Privacy Policy</a></p>
     ]]></description>
 
     <change-notes><![CDATA[
         <ul>
-            <li>Initial JetBrains Marketplace release matching Open VSX v1.0.2 (<code>118+</code> downloads).</li>
+            <li>v1.0.1: Aligned optional Hosted MCP pricing to <code>2 free calls/day per IP</code>, <code>$9 one-time 30-day Solo Pass</code>, and <code>$49 one-time 90-day Team Pass</code> (shared across 5 Track B gateways, zero auto-renew).</li>
             <li>Adds zero-upload local token counter, 50-turn USD burn breakdown, non-deterministic prompt-cache breaker detection, local MCP schema minifier, SARIF 2.1.0 export, PasswordSafe key storage, and 60s Manager Expense Note.</li>
         </ul>
     ]]></change-notes>

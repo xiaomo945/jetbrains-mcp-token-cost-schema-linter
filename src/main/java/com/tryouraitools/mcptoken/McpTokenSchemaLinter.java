@@ -19,13 +19,12 @@ public final class McpTokenSchemaLinter {
 
     public static final String TOOLKIT_URL = "https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=jetbrains&utm_medium=marketplace&utm_campaign=mcp_token_jb";
     public static final String PASS_9_URL = "https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx";
+    public static final String TEAM_PASS_49_URL = "https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce";
     public static final String STARTER_19_URL = "https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1";
-    public static final String FINOPS_PRO_49_URL = "https://www.creem.io/product/prod_3jJIDneSqoc7ERfdSgDAFw";
-    public static final String TEAM_149_URL = "https://www.creem.io/product/prod_4TKWHkF3ryFThf6vxej1kP";
 
     public static final String MANAGER_EXPENSE_NOTE =
             "Quick FinOps request: I am using MCP Token Cost & Schema Linter inside JetBrains IDE to cut 30%-60% wasted LLM input tokens from bloated mcp.json/OpenAPI schemas and prompt-cache breakers. " +
-            "Can I expense the $9/30d Starter Pass (" + PASS_9_URL + "), $19/mo Starter (" + STARTER_19_URL + "), or $49/mo FinOps Pro (" + FINOPS_PRO_49_URL + ")? " +
+            "Can I expense the $9 one-time 30d Solo Pass (1,000 live calls, zero auto-renew: " + PASS_9_URL + ") or $49 one-time 90d Team Pass (up to 5 devs, 15,000 calls, zero auto-renew, shared across 5 gateways: " + TEAM_PASS_49_URL + ")? " +
             "Instant PDF/VAT receipt via Creem included.";
 
     private static final Set<String> IGNORED_DIRS = Set.of(
@@ -303,10 +302,9 @@ public final class McpTokenSchemaLinter {
             }
         }
         sb.append("\n---\n");
-        sb.append("- **30-Day Starter Pass ($9 one-time, instant PDF/VAT receipt)**: ").append(PASS_9_URL).append("\n");
-        sb.append("- **Starter Pro ($19/mo)**: ").append(STARTER_19_URL).append("\n");
-        sb.append("- **Hosted SecOps & FinOps Pro ($49/mo, 15k live checks)**: ").append(FINOPS_PRO_49_URL).append("\n");
-        sb.append("- **Team Monthly ($149/mo, 75k live checks)**: ").append(TEAM_149_URL).append("\n");
+        sb.append("- **30-Day Solo Pass ($9 one-time, 1,000 live calls, zero auto-renew, instant PDF/VAT receipt)**: ").append(PASS_9_URL).append("\n");
+        sb.append("- **90-Day Team Pass ($49 one-time, up to 5 devs, 15,000 live calls, zero auto-renew, shared across 5 gateways)**: ").append(TEAM_PASS_49_URL).append("\n");
+        sb.append("- **Starter Pro ($19/mo, cancel anytime)**: ").append(STARTER_19_URL).append("\n");
         return sb.toString();
     }
 
