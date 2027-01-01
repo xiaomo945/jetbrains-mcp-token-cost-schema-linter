@@ -13,3 +13,8 @@ Audit **`.junie/mcp.json`**, **`mcp.json`**, **`tools.json`**, and **OpenAPI sch
 ```bash
 gradle test buildPlugin verifyPlugin
 ```
+
+## Companion IDE Editions
+
+- **VS Code Marketplace**: [Install flyinghippo.mcp-token-cost-schema-linter](https://marketplace.visualstudio.com/items?itemName=flyinghippo.mcp-token-cost-schema-linter)
+- **Open VSX (Cursor / Windsurf / VSCodium)**: [Install flyinghippo.mcp-token-cost-schema-linter](https://open-vsx.org/extension/flyinghippo/mcp-token-cost-schema-linter)
